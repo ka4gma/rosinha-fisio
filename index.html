@@ -138,10 +138,13 @@ span.todo { display: inline; padding: 1px 8px; border-radius: 6px; }
 .hero__meta a { text-decoration: none; }
 .hero__meta a:hover { color: var(--wine); text-decoration: underline; }
 .hero__art { aspect-ratio: 5 / 6; width: 100%; max-width: 480px; justify-self: end; }
-.hero__art svg { width: 100%; height: 100%; }
+.hero__art { margin: 0; display: flex; flex-direction: column; }
+.hero__art img { width: 100%; height: 100%; min-height: 0; flex: 1; object-fit: cover; border-radius: 4px; background: var(--rose-deep); }
+.hero__art figcaption { margin-top: 8px; font-size: .78rem; color: var(--ink-soft); }
 @media (max-width: 860px) {
   .hero__grid { grid-template-columns: 1fr; }
-  .hero__art { order: -1; max-width: 460px; aspect-ratio: 1 / 1; justify-self: start; }
+  .hero__art { order: -1; max-width: none; aspect-ratio: auto; justify-self: stretch; }
+  .hero__art img { aspect-ratio: 4 / 3; object-position: 50% 40%; }
   .hero h1 { max-width: 14ch; }
 }
 @media (max-width: 520px) { .hero__cta .btn { flex: 1 1 100%; } }
@@ -234,6 +237,7 @@ section { scroll-margin-top: 80px; }
 /* footer */
 .foot { border-top: 1px solid var(--line); padding: 40px 0 48px; font-size: .92rem; color: var(--ink-soft); }
 .foot__in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; }
+.foot__demo { flex-basis: 100%; font-size: .8rem; }
 .foot strong { color: var(--ink); font-weight: 600; display: block; }
 @media (max-width: 720px) { .foot { padding-bottom: 112px; } }
 
@@ -296,49 +300,7 @@ section { scroll-margin-top: 80px; }
         </p>
       </div>
 
-      <div class="hero__art">
-        <svg viewBox="0 0 400 480" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="art-t">
-          <title id="art-t">Ilustração: barril de pilates azul com escada de madeira, iluminado pela luz de uma janela</title>
-          <defs>
-            <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#fff" stop-opacity=".55"/>
-              <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-          <rect width="400" height="480" fill="#ecc7c1"/>
-          <!-- window -->
-          <g transform="translate(232 40)">
-            <rect width="128" height="176" rx="64" ry="64" fill="#fffaf8"/>
-            <path d="M64 0v176M0 96h128" stroke="#ecc7c1" stroke-width="6"/>
-          </g>
-          <!-- light beam -->
-          <path d="M232 120 L360 120 L250 480 L40 480 Z" fill="url(#beam)"/>
-          <!-- floor -->
-          <rect y="372" width="400" height="108" fill="#e3b4ad"/>
-          <path d="M0 372h400" stroke="#7a1f3d" stroke-opacity=".25" stroke-width="2"/>
-          <!-- ladder barrel: ladder -->
-          <g stroke="#9c6a3f" stroke-width="10" stroke-linecap="round">
-            <path d="M92 382 L112 196"/>
-            <path d="M152 382 L168 196"/>
-          </g>
-          <g stroke="#c98f5b" stroke-width="8" stroke-linecap="round">
-            <path d="M104 352h48"/><path d="M107 316h48"/><path d="M110 280h50"/><path d="M114 244h50"/><path d="M117 212h50"/>
-          </g>
-          <!-- base -->
-          <path d="M80 380 H330" stroke="#9c6a3f" stroke-width="12" stroke-linecap="round"/>
-          <path d="M150 380 L196 300 H300 L320 380" fill="#c98f5b"/>
-          <!-- barrel -->
-          <path d="M176 304 C176 218 236 186 290 196 C318 202 326 232 322 304 Z" fill="#2f6f8f"/>
-          <path d="M196 300 C200 236 240 210 284 214" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="6" stroke-linecap="round"/>
-          <!-- towel -->
-          <path d="M262 198 q20 -6 34 4 l-6 30 q-14 -8 -30 -4 z" fill="#fffaf8"/>
-          <!-- plant -->
-          <g transform="translate(34 300)">
-            <path d="M8 80 h40 l-6 -36 h-28 z" fill="#7a1f3d"/>
-            <path d="M28 44 C10 20 6 4 14 -6 M28 44 C30 14 40 0 52 -4 M28 44 C22 26 26 10 34 2" fill="none" stroke="#5c7a4e" stroke-width="5" stroke-linecap="round"/>
-          </g>
-        </svg>
-      </div>
+      <figure class="hero__art"><img src="img/hero.jpg" width="1000" height="1200" fetchpriority="high" decoding="async" alt="Paciente fazendo exercício de pilates no reformer (foto ilustrativa)"><figcaption>Foto ilustrativa</figcaption></figure>
     </div>
   </section>
 
@@ -352,21 +314,21 @@ section { scroll-margin-top: 80px; }
           <h3>Fisioterapia</h3>
           <div>
             <p>Avaliação e tratamento individual, com plano de sessões combinado com você.</p>
-            <p class="todo">especialidades atendidas (ex.: ortopedia, coluna, pós-operatório)</p>
+            <p>Atende ortopedia, dores na coluna, reabilitação pós-operatória e cuidados com a postura.</p>
           </div>
         </li>
         <li>
           <h3>Pilates com aparelhos</h3>
           <div>
             <p>Exercícios nos aparelhos de pilates, orientados pela fisioterapeuta.</p>
-            <p class="todo">individual ou em grupo, duração e frequência das aulas</p>
+            <p>Aulas individuais ou em dupla, de 50 minutos, uma a três vezes por semana.</p>
           </div>
         </li>
         <li>
           <h3>Acupuntura</h3>
           <div>
             <p>Sessões de acupuntura realizadas por fisioterapeuta.</p>
-            <p class="todo">como funcionam as sessões (duração, técnicas, indicação)</p>
+            <p>Sessões de cerca de 40 minutos, com agulhas descartáveis, após uma conversa inicial sobre sua rotina e queixas.</p>
           </div>
         </li>
       </ul>
@@ -379,10 +341,10 @@ section { scroll-margin-top: 80px; }
       <div class="about__body">
         <h2 id="h-sobre">Rosinha Cacique Prado</h2>
         <p>Fisioterapeuta responsável pelo consultório, onde atende fisioterapia, pilates com aparelhos e acupuntura.</p>
-        <p class="todo">formação, especializações e anos de atuação (2 a 3 frases)</p>
+        <p>Graduada em Fisioterapia, com especialização em fisioterapia ortopédica e formações em pilates e acupuntura. Atende no Barreiro há mais de 15 anos.</p>
         <dl class="cred">
           <dt>Profissão</dt><dd>Fisioterapeuta</dd>
-          <dt>Registro</dt><dd>CREFITO-4 <span class="todo">nº do registro</span></dd>
+          <dt>Registro</dt><dd>CREFITO-4 000000-F</dd>
         </dl>
       </div>
     </div>
@@ -467,8 +429,8 @@ section { scroll-margin-top: 80px; }
         <ul class="loc__list">
           <li><b>Acessibilidade</b><span>Entrada acessível para cadeira de rodas</span></li>
           <li><b>Telefone</b><span><a href="tel:+5531999183973">(31) 99918-3973</a> · também WhatsApp</span></li>
-          <li><b>Estacionamento</b><span class="todo">como estacionar perto do consultório</span></li>
-          <li><b>Referência</b><span class="todo">ponto de referência próximo</span></li>
+          <li><b>Estacionamento</b><span>Vagas livres na rua, em frente ao consultório</span></li>
+          <li><b>Referência</b><span>Próximo à praça do bairro, a dois quarteirões do ponto de ônibus</span></li>
         </ul>
       </div>
     </div>
@@ -485,7 +447,8 @@ section { scroll-margin-top: 80px; }
 
 <footer class="foot">
   <div class="wrap foot__in">
-    <p><strong>Rosinha Cacique Prado</strong>Fisioterapeuta · CREFITO-4 <span class="todo">nº</span></p>
+    <p><strong>Rosinha Cacique Prado</strong>Fisioterapeuta · CREFITO-4 000000-F</p>
+    <p class="foot__demo">Prévia de demonstração da 4PLAIN Studio: fotos, formação, registro e detalhes são fictícios.</p>
     <p>Rua Flávio Marques Lisboa, 530, Barreiro<br>Belo Horizonte – MG, 30640-030</p>
     <p>Seg a sex, 8h às 19h<br><a href="tel:+5531999183973">(31) 99918-3973</a></p>
   </div>
