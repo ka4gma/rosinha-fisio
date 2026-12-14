@@ -141,7 +141,7 @@ span.todo { display: inline; padding: 1px 8px; border-radius: 6px; }
 .hero__art svg { width: 100%; height: 100%; }
 @media (max-width: 860px) {
   .hero__grid { grid-template-columns: 1fr; }
-  .hero__art { order: -1; max-width: none; aspect-ratio: 16 / 10; justify-self: stretch; }
+  .hero__art { order: -1; max-width: 460px; aspect-ratio: 1 / 1; justify-self: start; }
   .hero h1 { max-width: 14ch; }
 }
 @media (max-width: 520px) { .hero__cta .btn { flex: 1 1 100%; } }
@@ -164,7 +164,9 @@ section { scroll-margin-top: 80px; }
 
 /* about */
 .about { display: grid; grid-template-columns: minmax(240px, 400px) 1fr; gap: clamp(32px, 6vw, 88px); align-items: start; }
-.about__photo { aspect-ratio: 4 / 5; display: grid; place-items: center; text-align: center; padding: 24px; border-radius: 4px; }
+.about__fig { margin: 0; }
+.about__photo { aspect-ratio: 4 / 5; object-position: 50% 15%; width: 100%; height: auto; object-fit: cover; border-radius: 4px; background: var(--rose-deep); }
+.about__fig figcaption { margin-top: 8px; font-size: .78rem; color: var(--ink-soft); }
 .about__body h2 { font-size: clamp(2rem, 3.6vw, 3rem); margin-bottom: 24px; }
 .about__body .todo { margin-bottom: 16px; }
 .about__body p { color: var(--ink-soft); max-width: 56ch; margin-bottom: 16px; }
@@ -183,7 +185,8 @@ section { scroll-margin-top: 80px; }
 .gal__track { display: grid; grid-auto-flow: column; grid-auto-columns: min(78%, 520px); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-bottom: 12px; scrollbar-width: thin; scrollbar-color: var(--wine) transparent; list-style: none; margin: 0; padding-left: 0; overscroll-behavior-x: contain; }
 .gal__track:focus-visible { outline-offset: 6px; }
 .gal__item { scroll-snap-align: start; margin: 0; }
-.gal__ph { aspect-ratio: 4 / 3; display: grid; place-items: center; text-align: center; border-radius: 4px; }
+.gal__ph { aspect-ratio: 4 / 3; width: 100%; height: auto; object-fit: cover; border-radius: 4px; background: var(--rose-deep); }
+.ilus { font-size: .78rem; color: var(--ink-soft); }
 .gal__item figcaption { margin-top: 10px; font-size: .95rem; color: var(--ink-soft); }
 .gal__count { font-size: .9rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 @media (max-width: 600px) { .gal__track { grid-auto-columns: 86%; } }
@@ -294,7 +297,7 @@ section { scroll-margin-top: 80px; }
       </div>
 
       <div class="hero__art">
-        <svg viewBox="0 0 400 480" preserveAspectRatio="xMidYMax slice" role="img" aria-labelledby="art-t">
+        <svg viewBox="0 0 400 480" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="art-t">
           <title id="art-t">Ilustração: barril de pilates azul com escada de madeira, iluminado pela luz de uma janela</title>
           <defs>
             <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1">
@@ -372,7 +375,7 @@ section { scroll-margin-top: 80px; }
 
   <section class="sec" id="sobre" aria-labelledby="h-sobre">
     <div class="wrap about">
-      <div class="about__photo todo" role="img" aria-label="Espaço reservado para a foto de Rosinha Cacique Prado">foto da Rosinha (retrato vertical 4:5, mín. 800×1000)</div>
+      <figure class="about__fig"><img class="about__photo" src="img/rosinha.jpg" width="800" height="1000" loading="lazy" decoding="async" alt="Retrato ilustrativo de uma fisioterapeuta"><figcaption>Foto ilustrativa</figcaption></figure>
       <div class="about__body">
         <h2 id="h-sobre">Rosinha Cacique Prado</h2>
         <p>Fisioterapeuta responsável pelo consultório, onde atende fisioterapia, pilates com aparelhos e acupuntura.</p>
@@ -392,6 +395,7 @@ section { scroll-margin-top: 80px; }
       </div>
       <div class="gal" aria-roledescription="carrossel" aria-labelledby="h-espaco">
         <div class="gal__bar">
+          <p class="ilus">Fotos ilustrativas, a substituir pelas do consultório.</p>
           <p class="gal__count" aria-live="polite"><span class="js-cur">1</span> de 4</p>
           <div class="gal__ctrl">
             <button class="icon-btn js-prev" type="button" aria-label="Foto anterior"><svg aria-hidden="true"><use href="#i-l"/></svg></button>
@@ -401,19 +405,18 @@ section { scroll-margin-top: 80px; }
         <ul class="gal__track js-track" tabindex="0" aria-label="Fotos do consultório. Use as setas do teclado para navegar.">
           <li class="gal__item" aria-roledescription="slide" aria-label="1 de 4">
             <figure style="margin:0">
-              <!-- Trocar por: <img src="img/recepcao.jpg" width="1200" height="900" loading="lazy" alt="Recepção do consultório"> -->
-              <div class="gal__ph todo">foto da recepção (4:3, 1200×900)</div>
+              <img class="gal__ph" src="img/recepcao.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="Sala de espera com sofá azul e planta (foto ilustrativa)">
               <figcaption>Recepção</figcaption>
             </figure>
           </li>
           <li class="gal__item" aria-roledescription="slide" aria-label="2 de 4">
-            <figure style="margin:0"><div class="gal__ph todo">foto dos aparelhos de pilates (4:3)</div><figcaption>Aparelhos de pilates</figcaption></figure>
+            <figure style="margin:0"><img class="gal__ph" src="img/pilates.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="Estúdio com aparelhos de pilates (foto ilustrativa)"><figcaption>Aparelhos de pilates</figcaption></figure>
           </li>
           <li class="gal__item" aria-roledescription="slide" aria-label="3 de 4">
-            <figure style="margin:0"><div class="gal__ph todo">foto da sala de atendimento (4:3)</div><figcaption>Sala de atendimento</figcaption></figure>
+            <figure style="margin:0"><img class="gal__ph" src="img/sala.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="Sala de atendimento com maca e janela ampla (foto ilustrativa)"><figcaption>Sala de atendimento</figcaption></figure>
           </li>
           <li class="gal__item" aria-roledescription="slide" aria-label="4 de 4">
-            <figure style="margin:0"><div class="gal__ph todo">foto da fachada (4:3)</div><figcaption>Fachada, Rua Flávio Marques Lisboa, 530</figcaption></figure>
+            <figure style="margin:0"><img class="gal__ph" src="img/fachada.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="Entrada com poltrona e mesa na calçada (foto ilustrativa)"><figcaption>Fachada</figcaption></figure>
           </li>
         </ul>
       </div>
